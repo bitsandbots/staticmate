@@ -165,7 +165,7 @@ final class App
 
     private function mcp(ServerRequestInterface $request, ?array $oauthScopes): ResponseInterface
     {
-        $builder = Server::builder()->setServerInfo('StaticMate', '0.1.0');
+        $builder = Server::builder()->setServerInfo('StaticMate', '0.1.1');
         $string = ['type' => 'string'];
         $replacements = ['type' => 'array', 'maxItems' => $this->site->maxReplacements, 'items' => ['type' => 'object',
             'properties' => ['path' => $string, 'content' => $string, 'expectedSha256' => $string],
@@ -262,7 +262,7 @@ final class App
             $definition = new SecuredTool($name, $schema, $description, $annotations,
                 [['type' => 'oauth2', 'scopes' => $requiredScopes]], $meta);
         }
-        $definition ??= new Tool($name, null, $schema, $description, $annotations, meta: $meta);
+        $definition ??= new Tool($name, null, $schema, $description, $annotations, meta: $meta === [] ? null : $meta);
         $challenge = $requiredScopes === [] ? null : $this->scopeChallenge($requiredScopes);
         $builder->add($definition, new class ($action, $oauthScopes, $requiredScopes, $challenge) implements ToolHandlerInterface {
             public function __construct(
